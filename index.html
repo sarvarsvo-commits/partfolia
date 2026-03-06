@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarvarbek Masharipov | Portfolio</title>
+  <meta name="description" content="Sarvarbek Masharipov - Al-Xorazmiy loyihasi o'quvchisi | Developer Portfolio">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'heading': ['"Playfair Display"', 'Georgia', 'serif'],
+            'typewriter': ['"Special Elite"', 'cursive'],
+            'body': ['"Courier Prime"', 'monospace'],
+          },
+          colors: {
+            parchment: '#F5E6C8',
+            'parchment-dark': '#E8D5A8',
+            'parchment-light': '#FDF6E3',
+            ink: '#2C1810',
+            'ink-light': '#5C3D2E',
+            'ink-faded': '#8B7355',
+            'stamp-red': '#8B2500',
+            'seal-gold': '#B8860B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background-color: #F5E6C8;
+      color: #2C1810;
+      font-family: 'Courier Prime', monospace;
+    }
+
+    /* Aged paper texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      background-image: 
+        radial-gradient(ellipse at 20% 50%, rgba(139, 115, 85, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 115, 85, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(139, 115, 85, 0.05) 0%, transparent 50%);
+    }
+
+    /* Noise texture */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 49;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ornament-line::before,
+    .ornament-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #8B7355, transparent);
+    }
+
+    .stamp {
+      border: 3px solid #8B2500;
+      padding: 8px 16px;
+      transform: rotate(-3deg);
+      position: relative;
+      color: #8B2500;
+      font-family: 'Special Elite', cursive;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .stamp::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid #8B2500;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #D4A84B, #8B6914, #6B4F10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.3), inset 0 -2px 4px rgba(0,0,0,0.2);
+      color: #F5E6C8;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 24px;
+    }
+
+    .torn-edge {
+      position: relative;
+    }
+    .torn-edge::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(135deg, #F5E6C8 33.33%, transparent 33.33%),
+                  linear-gradient(225deg, #F5E6C8 33.33%, transparent 33.33%);
+      background-size: 16px 8px;
+    }
+
+    .vintage-card {
+      background: #FDF6E3;
+      border: 1px solid #D4C4A0;
+      box-shadow: 3px 3px 0 #D4C4A0, 6px 6px 0 rgba(212, 196, 160, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .vintage-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #D4C4A0, 8px 8px 0 rgba(212, 196, 160, 0.3);
+    }
+
+    .underline-ink {
+      text-decoration: none;
+      background-image: linear-gradient(#2C1810, #2C1810);
+      background-size: 0% 2px;
+      background-position: left bottom;
+      background-repeat: no-repeat;
+      transition: background-size 0.4s ease;
+    }
+    .underline-ink:hover {
+      background-size: 100% 2px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes stampIn {
+      0% { opacity: 0; transform: rotate(-3deg) scale(2); }
+      60% { opacity: 1; transform: rotate(-3deg) scale(0.95); }
+      100% { opacity: 1; transform: rotate(-3deg) scale(1); }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blinkCaret {
+      0%, 100% { border-right-color: #2C1810; }
+      50% { border-right-color: transparent; }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-stamp {
+      animation: stampIn 0.6s ease-out forwards;
+    }
+
+    .ruled-lines {
+      background-image: repeating-linear-gradient(
+        transparent, transparent 31px, #D4C4A0 31px, #D4C4A0 32px
+      );
+      background-position: 0 8px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #E8D5A8; }
+    ::-webkit-scrollbar-thumb { background: #8B7355; border-radius: 0; }
+    ::-webkit-scrollbar-thumb:hover { background: #5C3D2E; }
+
+    .dotted-border {
+      border-style: dashed;
+      border-color: #8B7355;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid #8B7355;
+      font-family: 'Special Elite', cursive;
+      font-size: 14px;
+      color: #5C3D2E;
+      background: #F5E6C8;
+      transition: all 0.3s ease;
+    }
+    .skill-tag:hover {
+      background: #2C1810;
+      color: #F5E6C8;
+      border-color: #2C1810;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-parchment/90 backdrop-blur-sm border-b border-ink-faded/30">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="wax-seal w-10 h-10 text-sm">SM</div>
+      <div class="hidden md:flex items-center gap-8 font-typewriter text-sm tracking-widest uppercase text-ink-light">
+        <a href="#bosh" class="underline-ink hover:text-ink transition-colors">Bosh sahifa</a>
+        <a href="#haqida" class="underline-ink hover:text-ink transition-colors">Men haqimda</a>
+        <a href="#malaka" class="underline-ink hover:text-ink transition-colors">Malakalar</a>
+        <a href="#loyihalar" class="underline-ink hover:text-ink transition-colors">Loyihalar</a>
+        <a href="#aloqa" class="underline-ink hover:text-ink transition-colors">Aloqa</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-ink" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-parchment-light border-t border-ink-faded/30 px-6 py-4">
+      <div class="flex flex-col gap-4 font-typewriter text-sm tracking-widest uppercase text-ink-light">
+        <a href="#bosh" class="hover:text-ink">Bosh sahifa</a>
+        <a href="#haqida" class="hover:text-ink">Men haqimda</a>
+        <a href="#malaka" class="hover:text-ink">Malakalar</a>
+        <a href="#loyihalar" class="hover:text-ink">Loyihalar</a>
+        <a href="#aloqa" class="hover:text-ink">Aloqa</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="bosh" class="min-h-screen flex items-center justify-center relative pt-20 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <!-- Decorative top ornament -->
+      <div class="flex justify-center mb-8 opacity-40">
+        <svg width="120" height="20" viewBox="0 0 120 20" fill="#5C3D2E">
+          <path d="M0 10 L20 10 M25 5 L30 10 L25 15 M35 2 L40 10 L35 18 M45 0 L50 10 L45 20 M55 0 L60 10 L55 20 M65 0 L70 10 L65 20 M75 2 L80 10 L75 18 M85 5 L90 10 L85 15 M95 10 L120 10"/>
+        </svg>
+      </div>
+      
+      <p class="font-typewriter text-ink-faded text-sm tracking-[0.3em] uppercase mb-6">Portfolio</p>
+      
+      <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-900 text-ink leading-tight mb-6" id="heroName">
+        Sarvarbek<br>Masharipov
+      </h1>
+      
+      <div class="flex justify-center my-8">
+        <div class="stamp animate-stamp">Dasturchi</div>
+      </div>
+      
+      <p class="font-body text-ink-light text-lg md:text-xl leading-relaxed max-w-xl mx-auto mt-8 ruled-lines py-4 px-2">
+        Al-Xorazmiy loyihasi o'quvchisi.<br>
+        Dasturlash san'atini o'rganuvchi.
+      </p>
+
+      <!-- Decorative bottom ornament -->
+      <div class="flex justify-center mt-12 opacity-40">
+        <svg width="60" height="30" viewBox="0 0 60 30" fill="none" stroke="#5C3D2E" stroke-width="1">
+          <path d="M0 0 Q30 30 60 0"/>
+          <path d="M10 0 Q30 20 50 0"/>
+          <circle cx="30" cy="10" r="3" fill="#5C3D2E"/>
+        </svg>
+      </div>
+
+      <a href="#haqida" class="inline-block mt-12 text-ink-faded hover:text-ink transition-colors animate-bounce">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="haqida" class="py-24 px-6 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornament-line font-typewriter text-ink-faded text-sm tracking-[0.3em] uppercase mb-16">
+        Men haqimda
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-12 items-start">
+        <!-- Left: Wax Seal + Info -->
+        <div class="md:col-span-2 flex flex-col items-center md:items-start gap-6">
+          <div class="wax-seal w-24 h-24 text-4xl">SM</div>
+          <div class="text-center md:text-left">
+            <p class="font-typewriter text-xs text-ink-faded tracking-widest uppercase">Tug'ilgan sana</p>
+            <p class="font-body text-ink mt-1">2007-yil</p>
+          </div>
+          <div class="text-center md:text-left">
+            <p class="font-typewriter text-xs text-ink-faded tracking-widest uppercase">Manzil</p>
+            <p class="font-body text-ink mt-1">O'zbekiston</p>
+          </div>
+          <div class="text-center md:text-left">
+            <p class="font-typewriter text-xs text-ink-faded tracking-widest uppercase">Ta'lim</p>
+            <p class="font-body text-ink mt-1">Al-Xorazmiy loyihasi</p>
+          </div>
+        </div>
+
+        <!-- Right: Letter-style text -->
+        <div class="md:col-span-3 vintage-card p-8 relative">
+          <!-- Paper clip -->
+          <div class="absolute -top-3 right-8 text-ink-faded">
+            <svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="#8B7355" stroke-width="2">
+              <path d="M6 0 V30 Q6 36 12 36 Q18 36 18 30 V8 Q18 4 14 4 Q10 4 10 8 V26"/>
+            </svg>
+          </div>
+          
+          <p class="font-typewriter text-xs text-ink-faded tracking-widest uppercase mb-4">Shaxsiy maktub</p>
+          <div class="font-body text-ink-light leading-relaxed space-y-4 ruled-lines py-2">
+            <p class="text-lg">
+              Assalomu alaykum, men <span class="font-heading font-bold text-ink italic">Sarvarbek Masharipov</span>.
+            </p>
+            <p>
+              Al-Xorazmiy loyihasida dasturlash asoslarini o'rgandim. Web dasturlash, Python va boshqa texnologiyalar bilan shug'ullanaman.
+            </p>
+            <p>
+              Har kuni yangi bilim olish va o'z mahoratimni oshirish mening asosiy maqsadim. Kelajakda professional dasturchi bo'lib, jamiyatga foydali loyihalar yaratishni xohlayman.
+            </p>
+            <p class="font-heading italic text-ink text-right mt-6">
+              — Sarvarbek M.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="malaka" class="py-24 px-6 bg-parchment-dark/50 relative torn-edge">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornament-line font-typewriter text-ink-faded text-sm tracking-[0.3em] uppercase mb-16">
+        Malakalar
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Skill Category 1 -->
+        <div class="vintage-card p-6">
+          <h3 class="font-heading text-2xl font-bold text-ink mb-6 flex items-center gap-3">
+            <span class="text-stamp-red">I.</span> Frontend
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>HTML / CSS</span><span>90%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="90" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>JavaScript</span><span>75%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="75" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>Tailwind CSS</span><span>80%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="80" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>React</span><span>60%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="60" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Category 2 -->
+        <div class="vintage-card p-6">
+          <h3 class="font-heading text-2xl font-bold text-ink mb-6 flex items-center gap-3">
+            <span class="text-stamp-red">II.</span> Backend & Boshqa
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>Python</span><span>80%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="80" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>C++</span><span>65%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="65" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>Git / GitHub</span><span>70%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="70" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-typewriter text-sm text-ink-light mb-1">
+                <span>SQL</span><span>55%</span>
+              </div>
+              <div class="h-3 bg-parchment border border-ink-faded/30 relative overflow-hidden">
+                <div class="skill-bar h-full bg-ink transition-all duration-1000 ease-out" data-width="55" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill tags -->
+      <div class="mt-12 text-center">
+        <p class="font-typewriter text-xs text-ink-faded tracking-widest uppercase mb-6">Texnologiyalar</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Tailwind</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="loyihalar" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="ornament-line font-typewriter text-ink-faded text-sm tracking-[0.3em] uppercase mb-16">
+        Loyihalar
+      </div>
+
+      <div class="space-y-12">
+        <!-- Project 1 -->
+        <div class="vintage-card p-8 relative">
+          <div class="absolute top-4 right-4 font-typewriter text-xs text-ink-faded">No. 001</div>
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-16 flex-shrink-0">
+              <div class="w-12 h-12 border-2 border-ink flex items-center justify-center font-heading text-xl font-bold text-ink">
+                01
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl font-bold text-ink mb-2">Shaxsiy Portfolio</h3>
+              <p class="font-body text-ink-light leading-relaxed mb-4">
+                O'zimning shaxsiy veb-saytim. HTML, CSS va JavaScript yordamida yaratilgan zamonaviy va responsive dizayn.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag text-xs">HTML</span>
+                <span class="skill-tag text-xs">CSS</span>
+                <span class="skill-tag text-xs">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="vintage-card p-8 relative">
+          <div class="absolute top-4 right-4 font-typewriter text-xs text-ink-faded">No. 002</div>
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-16 flex-shrink-0">
+              <div class="w-12 h-12 border-2 border-ink flex items-center justify-center font-heading text-xl font-bold text-ink">
+                02
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl font-bold text-ink mb-2">Kalkulyator Dasturi</h3>
+              <p class="font-body text-ink-light leading-relaxed mb-4">
+                Python tilida yozilgan ilg'or kalkulyator. Oddiy hisob-kitoblardan tortib murakkab matematik formulalargacha.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag text-xs">Python</span>
+                <span class="skill-tag text-xs">Tkinter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="vintage-card p-8 relative">
+          <div class="absolute top-4 right-4 font-typewriter text-xs text-ink-faded">No. 003</div>
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-16 flex-shrink-0">
+              <div class="w-12 h-12 border-2 border-ink flex items-center justify-center font-heading text-xl font-bold text-ink">
+                03
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl font-bold text-ink mb-2">Ob-havo Ilovasi</h3>
+              <p class="font-body text-ink-light leading-relaxed mb-4">
+                API orqali real vaqtda ob-havo ma'lumotlarini ko'rsatuvchi veb ilova. Shahar bo'yicha qidirish imkoniyati.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag text-xs">JavaScript</span>
+                <span class="skill-tag text-xs">API</span>
+                <span class="skill-tag text-xs">CSS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="vintage-card p-8 relative">
+          <div class="absolute top-4 right-4 font-typewriter text-xs text-ink-faded">No. 004</div>
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-16 flex-shrink-0">
+              <div class="w-12 h-12 border-2 border-ink flex items-center justify-center font-heading text-xl font-bold text-ink">
+                04
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl font-bold text-ink mb-2">To-Do Dasturi</h3>
+              <p class="font-body text-ink-light leading-relaxed mb-4">
+                Vazifalarni boshqarish ilovasi. Qo'shish, o'chirish, tugatish va filtrlash imkoniyatlari bilan.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag text-xs">React</span>
+                <span class="skill-tag text-xs">Tailwind</span>
+                <span class="skill-tag text-xs">LocalStorage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="vintage-card p-8 relative">
+          <div class="absolute top-4 right-4 font-typewriter text-xs text-ink-faded">No. 005</div>
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-16 flex-shrink-0">
+              <div class="w-12 h-12 border-2 border-ink flex items-center justify-center font-heading text-xl font-bold text-ink">
+                05
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl font-bold text-ink mb-2">Telegram Bot</h3>
+              <p class="font-body text-ink-light leading-relaxed mb-4">
+                Python asosida yozilgan Telegram bot. Foydalanuvchilarga turli xizmatlar ko'rsatadi va avtomatik javob beradi.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag text-xs">Python</span>
+                <span class="skill-tag text-xs">Telegram API</span>
+                <span class="skill-tag text-xs">Aiogram</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="aloqa" class="py-24 px-6 bg-parchment-dark/50 relative">
+    <div class="max-w-3xl mx-auto">
+      <div class="ornament-line font-typewriter text-ink-faded text-sm tracking-[0.3em] uppercase mb-16">
+        Aloqa
+      </div>
+
+      <div class="vintage-card p-8 md:p-12 text-center relative">
+        <!-- Decorative corners -->
+        <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-ink-faded"></div>
+        <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-ink-faded"></div>
+        <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-ink-faded"></div>
+        <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-ink-faded"></div>
+
+        <div class="flex justify-center mb-6">
+          <div class="wax-seal">SM</div>
+        </div>
+
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-ink mb-4">Bog'lanish uchun</h2>
+        <p class="font-body text-ink-light leading-relaxed mb-10 max-w-md mx-auto">
+          Hamkorlik yoki savollar uchun quyidagi yo'llar orqali bog'lanishingiz mumkin.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <!-- GitHub -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center gap-3 p-4 border border-dashed border-ink-faded/50 hover:border-ink hover:bg-parchment transition-all group">
+            <svg class="w-8 h-8 text-ink-light group-hover:text-ink transition-colors" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span class="font-typewriter text-xs tracking-widest uppercase text-ink-faded group-hover:text-ink">GitHub</span>
+          </a>
+
+          <!-- Telegram -->
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center gap-3 p-4 border border-dashed border-ink-faded/50 hover:border-ink hover:bg-parchment transition-all group">
+            <svg class="w-8 h-8 text-ink-light group-hover:text-ink transition-colors" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span class="font-typewriter text-xs tracking-widest uppercase text-ink-faded group-hover:text-ink">Telegram</span>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:sarvarbek@example.com"
+             class="flex flex-col items-center gap-3 p-4 border border-dashed border-ink-faded/50 hover:border-ink hover:bg-parchment transition-all group">
+            <svg class="w-8 h-8 text-ink-light group-hover:text-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M22 4L12 13 2 4"/>
+            </svg>
+            <span class="font-typewriter text-xs tracking-widest uppercase text-ink-faded group-hover:text-ink">Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-ink-faded/30">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-typewriter text-xs text-ink-faded tracking-widest">
+        MMXXVI &mdash; Sarvarbek Masharipov
+      </p>
+      <div class="flex items-center gap-2 text-ink-faded">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" opacity="0.5">
+          <path d="M8 0L10 6H16L11 9.5L13 16L8 12L3 16L5 9.5L0 6H6Z"/>
+        </svg>
+        <p class="font-body text-xs text-ink-faded">Al-Xorazmiy loyihasi</p>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" opacity="0.5">
+          <path d="M8 0L10 6H16L11 9.5L13 16L8 12L3 16L5 9.5L0 6H6Z"/>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = `${index * 0.1}s`;
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.vintage-card, section > div > .ornament-line').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Skill bars animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.skill-bar');
+          bars.forEach((bar, i) => {
+            setTimeout(() => {
+              bar.style.width = bar.dataset.width + '%';
+            }, i * 150);
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('#malaka .vintage-card').forEach(card => {
+      skillObserver.observe(card);
+    });
+
+    // Hero name entrance animation
+    const heroName = document.getElementById('heroName');
+    heroName.style.opacity = '0';
+    heroName.style.transform = 'translateY(30px)';
+    setTimeout(() => {
+      heroName.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+      heroName.style.opacity = '1';
+      heroName.style.transform = 'translateY(0)';
+    }, 300);
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = '#2C1810';
+          link.style.fontWeight = '700';
+        } else {
+          link.style.fontWeight = '400';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
